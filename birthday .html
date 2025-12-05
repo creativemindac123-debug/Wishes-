@@ -1,0 +1,1587 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Diksha! (Gemini Edition)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #ff758c;
+            --accent: #ffd700;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            /* Custom cursor for interaction */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ff7eb3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3" fill="%23ff7eb3"></circle></svg>') 12 12, auto;
+        }
+
+        h1, h2, .handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .animate-pop {
+            opacity: 0; /* Hidden initially */
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .animate-pop.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- Advanced Cake CSS --- */
+        .cake-stage {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .cake-body {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 160px;
+            transition: transform 0.5s ease;
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .layer-bottom {
+            bottom: 0;
+            height: 80px;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            border-bottom: 4px solid #fff;
+            z-index: 1;
+        }
+        
+        .layer-middle {
+            bottom: 80px;
+            height: 60px;
+            width: 90%;
+            left: 5%;
+            background: linear-gradient(to right, #a18cd1, #fbc2eb);
+            z-index: 2;
+        }
+
+        .layer-top {
+            bottom: 140px;
+            height: 50px;
+            width: 80%;
+            left: 10%;
+            background: linear-gradient(to right, #84fab0, #8fd3f4);
+            border-radius: 10px 10px 5px 5px;
+            z-index: 3;
+        }
+
+        .frosting {
+            position: absolute;
+            top: -10px;
+            width: 100%;
+            height: 20px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Candles */
+        .candle-container {
+            position: absolute;
+            bottom: 190px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff5e62 5px, #ff5e62 10px);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .candle:hover { transform: scale(1.1); }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, #ffd700 0%, #ff8c00 60%, #ff4500 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.6s infinite alternate;
+            filter: blur(0.5px);
+        }
+
+        .smoke {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background: rgba(150, 150, 150, 0.5);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 1; }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translateX(-50%) translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(3); }
+        }
+
+        /* Knife Tool */
+        #knife-cursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 4rem;
+            transform: rotate(-45deg);
+            display: none; /* Hidden by default */
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        /* Wish Cards Pop Up */
+        .wish-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        .wish-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        
+        .ai-wish-card {
+            border: 3px solid var(--secondary);
+            animation: pulse-border 2s infinite alternate;
+        }
+
+        @keyframes pulse-border {
+            0% { border-color: #a18cd1; box-shadow: 0 0 10px rgba(161, 140, 209, 0.5); }
+            100% { border-color: #fbc2eb; box-shadow: 0 0 20px rgba(251, 194, 235, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <canvas id="confetti-canvas"></canvas>
+    
+    <!-- Floating Knife Cursor -->
+    <div id="knife-cursor">🔪</div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 relative overflow-hidden bg-gradient-to-br from-pink-50 to-purple-100">
+        <!-- Floating Background Elements -->
+        <div class="absolute top-10 left-10 text-4xl animate-[float_4s_ease-in-out_infinite]">🎈</div>
+        <div class="absolute bottom-20 right-10 text-4xl animate-[float_5s_ease-in-out_infinite_1s]">✨</div>
+        <div class="absolute top-1/2 left-5 text-2xl animate-[float_3s_ease-in-out_infinite_2s]">🧁</div>
+        <div class="absolute top-20 right-20 text-3xl animate-[float_6s_ease-in-out_infinite]">🎁</div>
+
+        <div class="z-10 animate-pop visible">
+            <h2 class="text-3xl text-pink-500 font-bold mb-2">It's a Special Day!</h2>
+            <h1 class="handwriting text-7xl md:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 mb-6 drop-shadow-md pb-4">
+                Happy Birthday <br> Diksha!
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-lg mx-auto leading-relaxed">
+                Welcome to your interactive celebration. Scroll down to cut the cake and unlock your wishes!
+            </p>
+            <a href="#cake-section" class="bg-white text-pink-500 px-8 py-3 rounded-full shadow-lg font-bold hover:bg-pink-500 hover:text-white transition-all transform hover:scale-105 border-2 border-pink-500">
+                Let's Party! 👇
+            </a>
+        </div>
+    </section>
+
+    <!-- Interactive Game Section -->
+    <section id="cake-section" class="py-20 bg-white relative">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="handwriting text-5xl text-gray-800 mb-4 animate-pop observe-me">Make a Wish & Cut the Cake</h2>
+            <p id="game-instruction" class="text-xl text-purple-600 mb-12 animate-pulse font-bold">Tap the candles to blow them out!</p>
+
+            <div class="cake-stage" id="cake-area">
+                <!-- Candles -->
+                <div class="candle-container" id="candles">
+                    <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+                </div>
+
+                <!-- Cake Layers -->
+                <div class="cake-body" id="cake-body">
+                    <div class="cake-layer layer-top">
+                        <div class="frosting"></div>
+                        <div class="frosting" style="top: 30px; width: 30px; height: 30px; left: 20px; background: pink; border-radius: 50%;"></div>
+                        <div class="frosting" style="top: 20px; width: 20px; height: 20px; right: 40px; background: yellow; border-radius: 50%;"></div>
+                    </div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-bottom"></div>
+                </div>
+
+                <!-- Hidden Gift Inside -->
+                <div id="hidden-gift" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 opacity-0 transition-all duration-1000 scale-0">
+                    <div class="text-6xl">💖</div>
+                    <div class="text-xl font-bold text-pink-600 mt-2 whitespace-nowrap">Best Wishes!</div>
+                </div>
+            </div>
+
+            <button onclick="resetGame()" class="mt-12 text-gray-400 underline hover:text-pink-500 text-sm">Reset Game</button>
+        </div>
+    </section>
+
+    <!-- Wishes Grid -->
+    <section class="py-20 bg-pink-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="handwriting text-5xl text-center mb-16 text-gray-800 animate-pop observe-me">Wishes for You</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 wish-grid">
+                
+                <!-- AI Generated Wish Card (NEW FEATURE) -->
+                <div class="wish-card ai-wish-card bg-white p-8 rounded-2xl shadow-2xl animate-pop observe-me" style="transition-delay: 600ms;">
+                    <div class="text-5xl mb-4 text-center">🤖✨</div>
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4 text-center">Gemini AI Wish Generator</h3>
+                    <p id="ai-wish-content" class="text-gray-700 text-center italic min-h-20 flex items-center justify-center">
+                        Click the button below to generate a unique, loving wish just for Diksha!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2 mt-4">
+                        <button id="generate-wish-btn" onclick="generateWish()" class="flex-1 bg-purple-500 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-600 transition disabled:bg-gray-400">
+                            Generate Wish ✨
+                        </button>
+                        <button id="read-wish-btn" onclick="readWish()" class="flex-1 bg-pink-500 text-white px-4 py-2 rounded-full font-semibold hover:bg-pink-600 transition disabled:bg-gray-400" disabled>
+                            Read Aloud 🔊
+                        </button>
+                    </div>
+                    <p id="api-status" class="text-xs text-gray-500 mt-2 text-center hidden"></p>
+                </div>
+                
+                <!-- Wish 1 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-pink-400">
+                    <div class="text-5xl mb-4 text-center">🌟</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Stay Amazing</h3>
+                    <p class="text-gray-600 text-center italic">"Diksha, you light up every room you walk into. Never stop being your awesome self!"</p>
+                </div>
+
+                <!-- Wish 2 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-purple-400" style="transition-delay: 100ms">
+                    <div class="text-5xl mb-4 text-center">🎢</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">New Adventures</h3>
+                    <p class="text-gray-600 text-center italic">"May this year bring you exciting journeys, new opportunities, and memories to cherish forever."</p>
+                </div>
+
+                <!-- Wish 3 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-yellow-400" style="transition-delay: 200ms">
+                    <div class="text-5xl mb-4 text-center">🍬</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Sweet Moments</h3>
+                    <p class="text-gray-600 text-center italic">"Wishing you a day as sweet as the cake you just cut (virtually)! Enjoy every bite of life."</p>
+                </div>
+
+                <!-- Wish 4 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-blue-400" style="transition-delay: 300ms">
+                    <div class="text-5xl mb-4 text-center">💰</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Success & Joy</h3>
+                    <p class="text-gray-600 text-center italic">"May success follow you in everything you do. Happy Birthday to a future superstar!"</p>
+                </div>
+
+                <!-- Wish 5 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-green-400" style="transition-delay: 400ms">
+                    <div class="text-5xl mb-4 text-center">❤️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Lots of Love</h3>
+                    <p class="text-gray-600 text-center italic">"Sending you the biggest hug and tons of love on your special day. You are loved!"</p>
+                </div>
+
+                 <!-- Wish 6 -->
+                 <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-red-400" style="transition-delay: 500ms">
+                    <div class="text-5xl mb-4 text-center">👑</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Queen Diksha</h3>
+                    <p class="text-gray-600 text-center italic">"Adjust your crown and rule the world! Have a fantastic birthday celebration."</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-10 text-center">
+        <p class="text-gray-400">Designed with ✨ for Diksha</p>
+    </footer>
+
+    <script>
+        // --- API Setup & Utility Functions ---
+        const API_KEY = "";
+        const WISH_MODEL = 'gemini-2.5-flash-preview-09-2025';
+        const TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+        const MAX_RETRIES = 5;
+
+        /**
+         * Converts a base64 string to an ArrayBuffer.
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Converts raw PCM audio data into a playable WAV Blob.
+         * Assumes 16-bit signed PCM, Mono.
+         * @param {Int16Array} pcm16 The raw audio data.
+         * @param {number} sampleRate The sample rate of the audio (e.g., 24000).
+         * @returns {Blob} The audio Blob in WAV format.
+         */
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const bytesPerSample = bitsPerSample / 8;
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcm16.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            let offset = 0;
+
+            // RIFF chunk
+            writeString(view, offset, 'RIFF'); offset += 4;
+            view.setUint32(offset, 36 + dataSize, true); offset += 4;
+            writeString(view, offset, 'WAVE'); offset += 4;
+
+            // FMT chunk
+            writeString(view, offset, 'fmt '); offset += 4;
+            view.setUint32(offset, 16, true); offset += 4; // Sub-chunk size
+            view.setUint16(offset, 1, true); offset += 2;  // Audio format (1 for PCM)
+            view.setUint16(offset, numChannels, true); offset += 2;
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            view.setUint32(offset, byteRate, true); offset += 4;
+            view.setUint16(offset, blockAlign, true); offset += 2;
+            view.setUint16(offset, bitsPerSample, true); offset += 2;
+
+            // DATA chunk
+            writeString(view, offset, 'data'); offset += 4;
+            view.setUint32(offset, dataSize, true); offset += 4;
+
+            // Write PCM data
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(offset, pcm16[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+        }
+
+        /**
+         * Fetches data with exponential backoff for resilience.
+         */
+        async function fetchWithExponentialBackoff(url, options) {
+            for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 && attempt < MAX_RETRIES - 1) {
+                        const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue; // Retry
+                    }
+                    if (!response.ok) {
+                         const errorBody = await response.text();
+                         throw new Error(`API call failed with status ${response.status}: ${errorBody}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (attempt === MAX_RETRIES - 1) throw error;
+                    // Log error but don't stop execution
+                }
+            }
+        }
+        
+        // --- Gemini LLM Functions ---
+        
+        const aiWishContentEl = document.getElementById('ai-wish-content');
+        const generateBtn = document.getElementById('generate-wish-btn');
+        const readBtn = document.getElementById('read-wish-btn');
+        const statusEl = document.getElementById('api-status');
+
+        function setStatus(message, isError = false) {
+            statusEl.innerText = message;
+            statusEl.classList.remove('hidden', 'text-red-500', 'text-green-500');
+            statusEl.classList.add(isError ? 'text-red-500' : 'text-green-500');
+            if (!message) statusEl.classList.add('hidden');
+        }
+
+        function toggleLoading(isLoading) {
+            generateBtn.disabled = isLoading;
+            readBtn.disabled = isLoading || aiWishContentEl.innerText.includes('Click the button');
+            generateBtn.innerText = isLoading ? 'Generating...' : 'Generate Wish ✨';
+            if (isLoading) {
+                aiWishContentEl.innerHTML = '<span class="animate-pulse text-gray-400">Thinking of the perfect wish...</span>';
+                setStatus('Connecting to Gemini...', false);
+            }
+        }
+
+        async function generateWish() {
+            toggleLoading(true);
+            readBtn.disabled = true;
+            aiWishContentEl.innerText = "";
+
+            const userPrompt = "Write a unique, two-sentence-long, enthusiastic, and loving birthday wish specifically for a person named Diksha, focusing on themes of future success, joy, and light.";
+            const systemPrompt = "You are a professional, friendly, and highly creative birthday message generator. Your output must be a concise, single paragraph. Always keep the tone uplifting and personalized to the name 'Diksha'.";
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${WISH_MODEL}:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, the AI couldn't think of a wish this time. Try again!";
+                
+                aiWishContentEl.innerText = `"${text}"`;
+                setStatus('Wish generated successfully!', false);
+                readBtn.disabled = false;
+
+            } catch (error) {
+                console.error("Gemini Text API Error:", error);
+                aiWishContentEl.innerText = "Error: Could not generate a wish. Please check the console for details.";
+                setStatus('Generation Failed.', true);
+            } finally {
+                toggleLoading(false);
+            }
+        }
+
+        async function readWish() {
+            const textToRead = aiWishContentEl.innerText.replace(/"/g, ''); // Clean up quotes
+            if (!textToRead || textToRead.includes('Click the button') || textToRead.includes('Error')) {
+                 setStatus('Generate a wish first!', true);
+                 return;
+            }
+
+            readBtn.disabled = true;
+            const originalBtnText = readBtn.innerText;
+            readBtn.innerText = 'Reading...';
+            setStatus('Converting wish to speech...', false);
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: `Say cheerfully: ${textToRead}` }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: { prebuiltVoiceConfig: { voiceName: "Puck" } } // Upbeat voice
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+                    
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    // API returns signed PCM16 audio data.
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+                    
+                    setStatus('Audio playing!', false);
+                    audio.onended = () => {
+                        readBtn.innerText = originalBtnText;
+                        readBtn.disabled = false;
+                        setStatus('');
+                    };
+
+                } else {
+                    throw new Error("Invalid audio response structure or missing data.");
+                }
+
+            } catch (error) {
+                console.error("Gemini TTS API Error:", error);
+                setStatus('TTS Failed. Check console.', true);
+                readBtn.innerText = originalBtnText;
+                readBtn.disabled = false;
+            }
+        }
+
+
+        // --- Observer for Scroll Animations ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-pop').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Game Logic ---
+        let candlesBlown = 0;
+        const totalCandles = 3;
+        let isKnifeActive = false;
+        let isCut = false;
+        const instruction = document.getElementById('game-instruction');
+        const knife = document.getElementById('knife-cursor');
+        const cakeArea = document.getElementById('cake-area');
+
+        // 1. Blow Candles
+        function blowCandle(element) {
+            const flame = element.querySelector('.flame');
+            const smoke = element.querySelector('.smoke');
+            
+            if (flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                smoke.style.animation = 'smokeRise 1s forwards';
+                candlesBlown++;
+                
+                if (candlesBlown === totalCandles) {
+                    activateKnifeMode();
+                }
+            }
+        }
+
+        // 2. Activate Knife
+        function activateKnifeMode() {
+            setTimeout(() => {
+                instruction.innerText = "All candles out! Now DRAG across the cake to cut it! 🔪";
+                instruction.classList.add('text-red-500');
+                instruction.classList.remove('text-purple-600');
+                isKnifeActive = true;
+                knife.style.display = 'block';
+                
+                document.addEventListener('mousemove', moveKnife);
+                document.addEventListener('touchmove', moveKnifeTouch); 
+                
+                cakeArea.addEventListener('mousedown', startCut);
+                cakeArea.addEventListener('touchstart', startCut);
+            }, 500);
+        }
+
+        function moveKnife(e) {
+            knife.style.left = e.clientX + 'px';
+            knife.style.top = e.clientY + 'px';
+        }
+        
+        function moveKnifeTouch(e) {
+            const touch = e.touches[0];
+            knife.style.left = touch.clientX + 'px';
+            knife.style.top = touch.clientY + 'px';
+        }
+
+        // 3. Cutting Mechanic
+        let isDragging = false;
+        
+        function startCut() {
+            if (!isKnifeActive || isCut) return;
+            isDragging = true;
+            document.addEventListener('mouseup', endCut);
+            document.addEventListener('touchend', endCut);
+        }
+
+        function endCut() {
+            if (isDragging && !isCut) {
+                performCut();
+            }
+            isDragging = false;
+        }
+
+        function performCut() {
+            isCut = true;
+            knife.style.display = 'none'; 
+            document.removeEventListener('mousemove', moveKnife);
+            document.removeEventListener('touchmove', moveKnifeTouch);
+
+            instruction.innerText = "YAY!! HAPPY BIRTHDAY DIKSHA! 🎉";
+            instruction.classList.remove('text-red-500', 'text-xl', 'animate-pulse');
+            instruction.classList.add('text-pink-600', 'text-4xl', 'font-bold');
+            
+            // Split animation
+            const top = document.querySelector('.layer-top');
+            const mid = document.querySelector('.layer-middle');
+            const bot = document.querySelector('.layer-bottom');
+            
+            top.style.transform = "translate(-20px, -10px) rotate(-5deg)";
+            mid.style.transform = "translate(20px, 0px) rotate(5deg)";
+            bot.style.transform = "translate(-10px, 10px)";
+            
+            // Show Gift
+            const gift = document.getElementById('hidden-gift');
+            gift.classList.remove('opacity-0', 'scale-0');
+            gift.classList.add('opacity-100', 'scale-125');
+
+            fireConfetti();
+            fireFloatingObjects();
+        }
+
+        function resetGame() {
+            location.reload(); 
+        }
+
+
+        // --- Particle System (Confetti + Emojis) ---
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        
+        function fireFloatingObjects() {
+            const emojis = ['🎂', '🍩', '🍬', '🎈', '💖', '🎁'];
+            for(let i=0; i<30; i++) {
+                const el = document.createElement('div');
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.position = 'fixed';
+                el.style.left = '50%';
+                el.style.top = '50%';
+                el.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                el.style.transition = 'all 2s ease-out';
+                el.style.zIndex = '1000';
+                document.body.appendChild(el);
+
+                el.getBoundingClientRect();
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 500 + 100;
+                const x = Math.cos(angle) * dist;
+                const y = Math.sin(angle) * dist;
+
+                el.style.transform = `translate(${x}px, ${y}px) scale(0)`;
+                el.style.opacity = '0';
+
+                setTimeout(() => el.remove(), 2000);
+            }
+        }
+
+        const colors = ['#ff7eb3', '#ff758c', '#ffd700', '#8fd3f4', '#84fab0'];
+        
+        class Particle {
+            constructor() {
+                this.x = canvas.width / 2;
+                this.y = canvas.height / 2;
+                this.speed = Math.random() * 15 + 5;
+                this.angle = Math.random() * Math.PI * 2;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.gravity = 0.2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 8 + 4;
+                this.decay = 0.01;
+                this.life = 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= 0.95;
+                this.vy *= 0.95;
+                this.life -= this.decay;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+                ctx.globalAlpha = 1; // Reset global alpha
+            }
+        }
+
+        function fireConfetti() {
+            particles = [];
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+            animateParticles();
+        }
+
+        function animateParticles() {
+            if (particles.length === 0) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Diksha! (Gemini Edition)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #ff758c;
+            --accent: #ffd700;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            /* Custom cursor for interaction */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ff7eb3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3" fill="%23ff7eb3"></circle></svg>') 12 12, auto;
+        }
+
+        h1, h2, .handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .animate-pop {
+            opacity: 0; /* Hidden initially */
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .animate-pop.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- Advanced Cake CSS --- */
+        .cake-stage {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .cake-body {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 160px;
+            transition: transform 0.5s ease;
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .layer-bottom {
+            bottom: 0;
+            height: 80px;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            border-bottom: 4px solid #fff;
+            z-index: 1;
+        }
+        
+        .layer-middle {
+            bottom: 80px;
+            height: 60px;
+            width: 90%;
+            left: 5%;
+            background: linear-gradient(to right, #a18cd1, #fbc2eb);
+            z-index: 2;
+        }
+
+        .layer-top {
+            bottom: 140px;
+            height: 50px;
+            width: 80%;
+            left: 10%;
+            background: linear-gradient(to right, #84fab0, #8fd3f4);
+            border-radius: 10px 10px 5px 5px;
+            z-index: 3;
+        }
+
+        .frosting {
+            position: absolute;
+            top: -10px;
+            width: 100%;
+            height: 20px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Candles */
+        .candle-container {
+            position: absolute;
+            bottom: 190px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff5e62 5px, #ff5e62 10px);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .candle:hover { transform: scale(1.1); }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, #ffd700 0%, #ff8c00 60%, #ff4500 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.6s infinite alternate;
+            filter: blur(0.5px);
+        }
+
+        .smoke {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background: rgba(150, 150, 150, 0.5);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 1; }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translateX(-50%) translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(3); }
+        }
+
+        /* Knife Tool */
+        #knife-cursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 4rem;
+            transform: rotate(-45deg);
+            display: none; /* Hidden by default */
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        /* Wish Cards Pop Up */
+        .wish-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        .wish-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        
+        .ai-wish-card {
+            border: 3px solid var(--secondary);
+            animation: pulse-border 2s infinite alternate;
+        }
+
+        @keyframes pulse-border {
+            0% { border-color: #a18cd1; box-shadow: 0 0 10px rgba(161, 140, 209, 0.5); }
+            100% { border-color: #fbc2eb; box-shadow: 0 0 20px rgba(251, 194, 235, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <canvas id="confetti-canvas"></canvas>
+    
+    <!-- Floating Knife Cursor -->
+    <div id="knife-cursor">🔪</div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 relative overflow-hidden bg-gradient-to-br from-pink-50 to-purple-100">
+        <!-- Floating Background Elements -->
+        <div class="absolute top-10 left-10 text-4xl animate-[float_4s_ease-in-out_infinite]">🎈</div>
+        <div class="absolute bottom-20 right-10 text-4xl animate-[float_5s_ease-in-out_infinite_1s]">✨</div>
+        <div class="absolute top-1/2 left-5 text-2xl animate-[float_3s_ease-in-out_infinite_2s]">🧁</div>
+        <div class="absolute top-20 right-20 text-3xl animate-[float_6s_ease-in-out_infinite]">🎁</div>
+
+        <div class="z-10 animate-pop visible">
+            <h2 class="text-3xl text-pink-500 font-bold mb-2">It's a Special Day!</h2>
+            <h1 class="handwriting text-7xl md:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 mb-6 drop-shadow-md pb-4">
+                Happy Birthday <br> Diksha!
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-lg mx-auto leading-relaxed">
+                Welcome to your interactive celebration. Scroll down to cut the cake and unlock your wishes!
+            </p>
+            <a href="#cake-section" class="bg-white text-pink-500 px-8 py-3 rounded-full shadow-lg font-bold hover:bg-pink-500 hover:text-white transition-all transform hover:scale-105 border-2 border-pink-500">
+                Let's Party! 👇
+            </a>
+        </div>
+    </section>
+
+    <!-- Interactive Game Section -->
+    <section id="cake-section" class="py-20 bg-white relative">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="handwriting text-5xl text-gray-800 mb-4 animate-pop observe-me">Make a Wish & Cut the Cake</h2>
+            <p id="game-instruction" class="text-xl text-purple-600 mb-12 animate-pulse font-bold">Tap the candles to blow them out!</p>
+
+            <div class="cake-stage" id="cake-area">
+                <!-- Candles -->
+                <div class="candle-container" id="candles">
+                    <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+                </div>
+
+                <!-- Cake Layers -->
+                <div class="cake-body" id="cake-body">
+                    <div class="cake-layer layer-top">
+                        <div class="frosting"></div>
+                        <div class="frosting" style="top: 30px; width: 30px; height: 30px; left: 20px; background: pink; border-radius: 50%;"></div>
+                        <div class="frosting" style="top: 20px; width: 20px; height: 20px; right: 40px; background: yellow; border-radius: 50%;"></div>
+                    </div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-bottom"></div>
+                </div>
+
+                <!-- Hidden Gift Inside -->
+                <div id="hidden-gift" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 opacity-0 transition-all duration-1000 scale-0">
+                    <div class="text-6xl">💖</div>
+                    <div class="text-xl font-bold text-pink-600 mt-2 whitespace-nowrap">Best Wishes!</div>
+                </div>
+            </div>
+
+            <button onclick="resetGame()" class="mt-12 text-gray-400 underline hover:text-pink-500 text-sm">Reset Game</button>
+        </div>
+    </section>
+
+    <!-- Wishes Grid -->
+    <section class="py-20 bg-pink-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="handwriting text-5xl text-center mb-16 text-gray-800 animate-pop observe-me">Wishes for You</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 wish-grid">
+                
+                <!-- AI Generated Wish Card (NEW FEATURE) -->
+                <div class="wish-card ai-wish-card bg-white p-8 rounded-2xl shadow-2xl animate-pop observe-me" style="transition-delay: 600ms;">
+                    <div class="text-5xl mb-4 text-center">🤖✨</div>
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4 text-center">Gemini AI Wish Generator</h3>
+                    <p id="ai-wish-content" class="text-gray-700 text-center italic min-h-20 flex items-center justify-center">
+                        Click the button below to generate a unique, loving wish just for Diksha!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2 mt-4">
+                        <button id="generate-wish-btn" onclick="generateWish()" class="flex-1 bg-purple-500 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-600 transition disabled:bg-gray-400">
+                            Generate Wish ✨
+                        </button>
+                        <button id="read-wish-btn" onclick="readWish()" class="flex-1 bg-pink-500 text-white px-4 py-2 rounded-full font-semibold hover:bg-pink-600 transition disabled:bg-gray-400" disabled>
+                            Read Aloud 🔊
+                        </button>
+                    </div>
+                    <p id="api-status" class="text-xs text-gray-500 mt-2 text-center hidden"></p>
+                </div>
+                
+                <!-- Wish 1 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-pink-400">
+                    <div class="text-5xl mb-4 text-center">🌟</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Stay Amazing</h3>
+                    <p class="text-gray-600 text-center italic">"Diksha, you light up every room you walk into. Never stop being your awesome self!"</p>
+                </div>
+
+                <!-- Wish 2 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-purple-400" style="transition-delay: 100ms">
+                    <div class="text-5xl mb-4 text-center">🎢</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">New Adventures</h3>
+                    <p class="text-gray-600 text-center italic">"May this year bring you exciting journeys, new opportunities, and memories to cherish forever."</p>
+                </div>
+
+                <!-- Wish 3 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-yellow-400" style="transition-delay: 200ms">
+                    <div class="text-5xl mb-4 text-center">🍬</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Sweet Moments</h3>
+                    <p class="text-gray-600 text-center italic">"Wishing you a day as sweet as the cake you just cut (virtually)! Enjoy every bite of life."</p>
+                </div>
+
+                <!-- Wish 4 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-blue-400" style="transition-delay: 300ms">
+                    <div class="text-5xl mb-4 text-center">💰</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Success & Joy</h3>
+                    <p class="text-gray-600 text-center italic">"May success follow you in everything you do. Happy Birthday to a future superstar!"</p>
+                </div>
+
+                <!-- Wish 5 -->
+                <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-green-400" style="transition-delay: 400ms">
+                    <div class="text-5xl mb-4 text-center">❤️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Lots of Love</h3>
+                    <p class="text-gray-600 text-center italic">"Sending you the biggest hug and tons of love on your special day. You are loved!"</p>
+                </div>
+
+                 <!-- Wish 6 -->
+                 <div class="wish-card bg-white p-8 rounded-2xl shadow-xl animate-pop observe-me border-b-4 border-red-400" style="transition-delay: 500ms">
+                    <div class="text-5xl mb-4 text-center">👑</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Queen Diksha</h3>
+                    <p class="text-gray-600 text-center italic">"Adjust your crown and rule the world! Have a fantastic birthday celebration."</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-10 text-center">
+        <p class="text-gray-400">Designed with ✨ for Diksha</p>
+    </footer>
+
+    <script>
+        // --- API Setup & Utility Functions ---
+        const API_KEY = "";
+        const WISH_MODEL = 'gemini-2.5-flash-preview-09-2025';
+        const TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+        const MAX_RETRIES = 5;
+
+        /**
+         * Converts a base64 string to an ArrayBuffer.
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Converts raw PCM audio data into a playable WAV Blob.
+         * Assumes 16-bit signed PCM, Mono.
+         * @param {Int16Array} pcm16 The raw audio data.
+         * @param {number} sampleRate The sample rate of the audio (e.g., 24000).
+         * @returns {Blob} The audio Blob in WAV format.
+         */
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const bytesPerSample = bitsPerSample / 8;
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcm16.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            let offset = 0;
+
+            // RIFF chunk
+            writeString(view, offset, 'RIFF'); offset += 4;
+            view.setUint32(offset, 36 + dataSize, true); offset += 4;
+            writeString(view, offset, 'WAVE'); offset += 4;
+
+            // FMT chunk
+            writeString(view, offset, 'fmt '); offset += 4;
+            view.setUint32(offset, 16, true); offset += 4; // Sub-chunk size
+            view.setUint16(offset, 1, true); offset += 2;  // Audio format (1 for PCM)
+            view.setUint16(offset, numChannels, true); offset += 2;
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            view.setUint32(offset, byteRate, true); offset += 4;
+            view.setUint16(offset, blockAlign, true); offset += 2;
+            view.setUint16(offset, bitsPerSample, true); offset += 2;
+
+            // DATA chunk
+            writeString(view, offset, 'data'); offset += 4;
+            view.setUint32(offset, dataSize, true); offset += 4;
+
+            // Write PCM data
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(offset, pcm16[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+        }
+
+        /**
+         * Fetches data with exponential backoff for resilience.
+         */
+        async function fetchWithExponentialBackoff(url, options) {
+            for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 && attempt < MAX_RETRIES - 1) {
+                        const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue; // Retry
+                    }
+                    if (!response.ok) {
+                         const errorBody = await response.text();
+                         throw new Error(`API call failed with status ${response.status}: ${errorBody}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (attempt === MAX_RETRIES - 1) throw error;
+                    // Log error but don't stop execution
+                }
+            }
+        }
+        
+        // --- Gemini LLM Functions ---
+        
+        const aiWishContentEl = document.getElementById('ai-wish-content');
+        const generateBtn = document.getElementById('generate-wish-btn');
+        const readBtn = document.getElementById('read-wish-btn');
+        const statusEl = document.getElementById('api-status');
+
+        function setStatus(message, isError = false) {
+            statusEl.innerText = message;
+            statusEl.classList.remove('hidden', 'text-red-500', 'text-green-500');
+            statusEl.classList.add(isError ? 'text-red-500' : 'text-green-500');
+            if (!message) statusEl.classList.add('hidden');
+        }
+
+        function toggleLoading(isLoading) {
+            generateBtn.disabled = isLoading;
+            readBtn.disabled = isLoading || aiWishContentEl.innerText.includes('Click the button');
+            generateBtn.innerText = isLoading ? 'Generating...' : 'Generate Wish ✨';
+            if (isLoading) {
+                aiWishContentEl.innerHTML = '<span class="animate-pulse text-gray-400">Thinking of the perfect wish...</span>';
+                setStatus('Connecting to Gemini...', false);
+            }
+        }
+
+        async function generateWish() {
+            toggleLoading(true);
+            readBtn.disabled = true;
+            aiWishContentEl.innerText = "";
+
+            const userPrompt = "Write a unique, two-sentence-long, enthusiastic, and loving birthday wish specifically for a person named Diksha, focusing on themes of future success, joy, and light.";
+            const systemPrompt = "You are a professional, friendly, and highly creative birthday message generator. Your output must be a concise, single paragraph. Always keep the tone uplifting and personalized to the name 'Diksha'.";
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${WISH_MODEL}:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, the AI couldn't think of a wish this time. Try again!";
+                
+                aiWishContentEl.innerText = `"${text}"`;
+                setStatus('Wish generated successfully!', false);
+                readBtn.disabled = false;
+
+            } catch (error) {
+                console.error("Gemini Text API Error:", error);
+                aiWishContentEl.innerText = "Error: Could not generate a wish. Please check the console for details.";
+                setStatus('Generation Failed.', true);
+            } finally {
+                toggleLoading(false);
+            }
+        }
+
+        async function readWish() {
+            const textToRead = aiWishContentEl.innerText.replace(/"/g, ''); // Clean up quotes
+            if (!textToRead || textToRead.includes('Click the button') || textToRead.includes('Error')) {
+                 setStatus('Generate a wish first!', true);
+                 return;
+            }
+
+            readBtn.disabled = true;
+            const originalBtnText = readBtn.innerText;
+            readBtn.innerText = 'Reading...';
+            setStatus('Converting wish to speech...', false);
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: `Say cheerfully: ${textToRead}` }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: { prebuiltVoiceConfig: { voiceName: "Puck" } } // Upbeat voice
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+                    
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    // API returns signed PCM16 audio data.
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+                    
+                    setStatus('Audio playing!', false);
+                    audio.onended = () => {
+                        readBtn.innerText = originalBtnText;
+                        readBtn.disabled = false;
+                        setStatus('');
+                    };
+
+                } else {
+                    throw new Error("Invalid audio response structure or missing data.");
+                }
+
+            } catch (error) {
+                console.error("Gemini TTS API Error:", error);
+                setStatus('TTS Failed. Check console.', true);
+                readBtn.innerText = originalBtnText;
+                readBtn.disabled = false;
+            }
+        }
+
+
+        // --- Observer for Scroll Animations ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-pop').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Game Logic ---
+        let candlesBlown = 0;
+        const totalCandles = 3;
+        let isKnifeActive = false;
+        let isCut = false;
+        const instruction = document.getElementById('game-instruction');
+        const knife = document.getElementById('knife-cursor');
+        const cakeArea = document.getElementById('cake-area');
+
+        // 1. Blow Candles
+        function blowCandle(element) {
+            const flame = element.querySelector('.flame');
+            const smoke = element.querySelector('.smoke');
+            
+            if (flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                smoke.style.animation = 'smokeRise 1s forwards';
+                candlesBlown++;
+                
+                if (candlesBlown === totalCandles) {
+                    activateKnifeMode();
+                }
+            }
+        }
+
+        // 2. Activate Knife
+        function activateKnifeMode() {
+            setTimeout(() => {
+                instruction.innerText = "All candles out! Now DRAG across the cake to cut it! 🔪";
+                instruction.classList.add('text-red-500');
+                instruction.classList.remove('text-purple-600');
+                isKnifeActive = true;
+                knife.style.display = 'block';
+                
+                document.addEventListener('mousemove', moveKnife);
+                document.addEventListener('touchmove', moveKnifeTouch); 
+                
+                cakeArea.addEventListener('mousedown', startCut);
+                cakeArea.addEventListener('touchstart', startCut);
+            }, 500);
+        }
+
+        function moveKnife(e) {
+            knife.style.left = e.clientX + 'px';
+            knife.style.top = e.clientY + 'px';
+        }
+        
+        function moveKnifeTouch(e) {
+            const touch = e.touches[0];
+            knife.style.left = touch.clientX + 'px';
+            knife.style.top = touch.clientY + 'px';
+        }
+
+        // 3. Cutting Mechanic
+        let isDragging = false;
+        
+        function startCut() {
+            if (!isKnifeActive || isCut) return;
+            isDragging = true;
+            document.addEventListener('mouseup', endCut);
+            document.addEventListener('touchend', endCut);
+        }
+
+        function endCut() {
+            if (isDragging && !isCut) {
+                performCut();
+            }
+            isDragging = false;
+        }
+
+        function performCut() {
+            isCut = true;
+            knife.style.display = 'none'; 
+            document.removeEventListener('mousemove', moveKnife);
+            document.removeEventListener('touchmove', moveKnifeTouch);
+
+            instruction.innerText = "YAY!! HAPPY BIRTHDAY DIKSHA! 🎉";
+            instruction.classList.remove('text-red-500', 'text-xl', 'animate-pulse');
+            instruction.classList.add('text-pink-600', 'text-4xl', 'font-bold');
+            
+            // Split animation
+            const top = document.querySelector('.layer-top');
+            const mid = document.querySelector('.layer-middle');
+            const bot = document.querySelector('.layer-bottom');
+            
+            top.style.transform = "translate(-20px, -10px) rotate(-5deg)";
+            mid.style.transform = "translate(20px, 0px) rotate(5deg)";
+            bot.style.transform = "translate(-10px, 10px)";
+            
+            // Show Gift
+            const gift = document.getElementById('hidden-gift');
+            gift.classList.remove('opacity-0', 'scale-0');
+            gift.classList.add('opacity-100', 'scale-125');
+
+            fireConfetti();
+            fireFloatingObjects();
+        }
+
+        function resetGame() {
+            location.reload(); 
+        }
+
+
+        // --- Particle System (Confetti + Emojis) ---
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        
+        function fireFloatingObjects() {
+            const emojis = ['🎂', '🍩', '🍬', '🎈', '💖', '🎁'];
+            for(let i=0; i<30; i++) {
+                const el = document.createElement('div');
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.position = 'fixed';
+                el.style.left = '50%';
+                el.style.top = '50%';
+                el.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                el.style.transition = 'all 2s ease-out';
+                el.style.zIndex = '1000';
+                document.body.appendChild(el);
+
+                el.getBoundingClientRect();
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 500 + 100;
+                const x = Math.cos(angle) * dist;
+                const y = Math.sin(angle) * dist;
+
+                el.style.transform = `translate(${x}px, ${y}px) scale(0)`;
+                el.style.opacity = '0';
+
+                setTimeout(() => el.remove(), 2000);
+            }
+        }
+
+        const colors = ['#ff7eb3', '#ff758c', '#ffd700', '#8fd3f4', '#84fab0'];
+        
+        class Particle {
+            constructor() {
+                this.x = canvas.width / 2;
+                this.y = canvas.height / 2;
+                this.speed = Math.random() * 15 + 5;
+                this.angle = Math.random() * Math.PI * 2;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.gravity = 0.2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 8 + 4;
+                this.decay = 0.01;
+                this.life = 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= 0.95;
+                this.vy *= 0.95;
+                this.life -= this.decay;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+                ctx.globalAlpha = 1; // Reset global alpha
+            }
+        }
+
+        function fireConfetti() {
+            particles = [];
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+            animateParticles();
+        }
+
+        function animateParticles() {
+            if (particles.length === 0) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
